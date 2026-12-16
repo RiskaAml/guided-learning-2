@@ -1,13 +1,21 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 
 function App() {
-  const [catatan, setCatatan] = useState([
-    { id:1, teks: "Beli Kopi" },
-    { id: 2, teks: "Belajar React" }
-  ]);
+  const [catatan, setCatatan] = useState(() => {
+    const tersimpan = localStorage.getItem("catatan_react");
+    return tersimpan ? JSON.parse(tersimpan) : [
+      { id:1, teks: "Beli Kopi" },
+      { id: 2, teks: "Belajar React" }
+    ];
+  });
   const [teksBaru, setTeksBaru] = useState("");
 
+  useEffect(() => {
+    localStorage.setItem("catatan_react", JSON.stringify(catatan)); 
+  
+  }, [catatan]);
+  
   const tambahCatatan = () => {
     if (teksBaru.trim() === "") return;
     const itemBaru = { id: Date.now(), teks: teksBaru };
